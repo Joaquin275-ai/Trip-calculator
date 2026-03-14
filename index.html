@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TripBudget - Planifica tu presupuesto de viaje</title>
+  <meta name="description" content="Calcula y planifica el presupuesto de tu proximo viaje con elegancia y precision">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header class="header">
+      <div class="header-badge">
+        <span>Premium Travel Planning</span>
+      </div>
+      <h1>TripBudget</h1>
+      <p>Planifica tu presupuesto de viaje con elegancia y precision</p>
+    </header>
+
+    <!-- Main Card -->
+    <main class="main-card">
+      <!-- Form Section -->
+      <section class="form-section">
+        <h2>Datos de tu viaje</h2>
+        
+        <form id="tripForm">
+          <div class="form-grid">
+            <!-- Destino -->
+            <div class="form-group full-width">
+              <label for="destino">Destino</label>
+              <input 
+                type="text" 
+                id="destino" 
+                name="destino"placeholder="Ej: Paris, Tokyo, Cartagena..."required>
+              <span id="error-destino" class="error-message"></span>
+            </div>
+
+            <!-- Duracion -->
+            <div class="form-group">
+              <label for="duracion">Duracion (dias)</label>
+              <input 
+                type="number" 
+                id="duracion" 
+                name="duracion"
+                placeholder="Ej: 7"
+                min="1"
+                required
+              >
+              <span id="error-duracion" class="error-message"></span>
+            </div>
+
+            <!-- Presupuesto Disponible -->
+            <div class="form-group">
+              <label for="presupuesto">Presupuesto disponible ($)</label>
+              <input 
+                type="number" 
+                id="presupuesto" 
+                name="presupuesto"
+                placeholder="Ej: 2000000"
+                min="0"
+                required
+              >
+              <span class="input-hint">Tu presupuesto total para el viaje</span>
+              <span id="error-presupuesto" class="error-message"></span>
+            </div>
+
+            <!-- Costo Transporte -->
+            <div class="form-group">
+              <label for="transporte">Costo de transporte ($)</label>
+              <input 
+                type="number" 
+                id="transporte" 
+                name="transporte"
+                placeholder="Ej: 500000"
+                min="0"
+                required
+              >
+              <span class="input-hint">Ida y vuelta</span>
+              <span id="error-transporte" class="error-message"></span>
+            </div>
+
+            <!-- Costo Alojamiento -->
+            <div class="form-group">
+              <label for="alojamiento">Alojamiento por noche ($)</label>
+              <input 
+                type="number" 
+                id="alojamiento" 
+                name="alojamiento"
+                placeholder="Ej: 150000"
+                min="0"
+                required
+              >
+              <span class="input-hint">Hotel, hostal, Airbnb...</span>
+              <span id="error-alojamiento" class="error-message"></span>
+            </div>
+
+            <!-- Presupuesto Comida -->
+            <div class="form-group">
+              <label for="comida">Comida diaria ($)</label>
+              <input 
+                type="number" 
+                id="comida" 
+                name="comida"
+                placeholder="Ej: 80000"
+                min="0"
+                required
+              >
+              <span class="input-hint">Gasto estimado por dia</span>
+              <span id="error-comida" class="error-message"></span>
+            </div>
+
+            <!-- Presupuesto Actividades -->
+            <div class="form-group">
+              <label for="actividades">Actividades diarias ($)</label>
+              <input 
+                type="number" 
+                id="actividades" 
+                name="actividades"
+                placeholder="Ej: 100000"
+                min="0"
+                required
+              >
+              <span class="input-hint">Tours, entradas, paseos...</span>
+              <span id="error-actividades" class="error-message"></span>
+            </div>
+          </div>
+
+          <button type="submit" class="btn-calculate">
+            Calcular Presupuesto
+          </button>
+        </form>
+      </section>
+
+      <!-- Results Section -->
+      <section class="results-section" id="resultsSection" style="display: none;">
+        <h2>Resumen de tu viaje</h2>
+
+        <!-- Trip Summary -->
+        <div class="trip-summary">
+          <h3>Informacion del viaje</h3>
+          <div id="summaryGrid"></div>
+          <div class="summary-grid">
+            <div class="summary-item">
+              <span class="label">Destino</span>
+              <span class="value" id="resDestino">-</span>
+            </div>
+            <div class="summary-item">
+              <span class="label">Duracion</span>
+              <span class="value" id="resDuracion">-</span>
+            </div>
+            <div class="summary-item">
+              <span class="label">Presupuesto</span>
+              <span class="value" id="resPresupuesto">-</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Cost Breakdown -->
+        <div class="cost-breakdown">
+          <h3>Desglose de costos</h3>
+          
+          <div class="cost-item">
+            <span class="cost-label">Transporte</span>
+            <span class="cost-value" id="costoTransporte">$0</span>
+          </div>
+          
+          <div class="cost-item">
+            <span class="cost-label">Alojamiento total</span>
+            <span class="cost-value" id="costoAlojamiento">$0</span>
+          </div>
+          
+          <div class="cost-item">
+            <span class="cost-label">Comida total</span>
+            <span class="cost-value" id="costoComida">$0</span>
+          </div>
+          
+          <div class="cost-item">
+            <span class="cost-label">Actividades total</span>
+            <span class="cost-value" id="costoActividades">$0</span>
+          </div>
+          
+          <div class="cost-item total">
+            <span class="cost-label">Costo Total Estimado</span>
+            <span class="cost-value" id="costoTotal">$0</span>
+          </div>
+        </div>
+
+        <!-- Result Card - Success -->
+        <div class="result-card success" id="resultSuccess">
+          <div class="result-icon">&#10003;</div>
+          <div class="result-title">Tu presupuesto alcanza</div>
+          <div class="result-amount" id="sobrante">$0</div>
+          <div class="result-message">Te sobra este monto para imprevistos o recuerdos</div>
+        </div>
+
+        <!-- Result Card - Danger -->
+        <div class="result-card danger" id="resultDanger">
+          <div class="result-icon">!</div>
+          <div class="result-title">Tu presupuesto no alcanza</div>
+          <div class="result-amount" id="faltante">$0</div>
+          <div class="result-message">Necesitas este monto adicional para tu viaje</div>
+        </div>
+
+        <!-- Daily Average & Category -->
+        <div class="daily-average">
+          <h3>Gasto diario promedio</h3>
+          <div class="amount" id="gastoDiario">$0</div>
+          
+          <!-- Category Badge - Economico -->
+          <span class="category-badge economico" id="catEconomico">
+            Viaje Economico
+          </span>
+          
+          <!-- Category Badge - Moderado -->
+          <span class="category-badge moderado" id="catModerado">
+            Viaje Moderado
+          </span>
+          
+          <!-- Category Badge - Lujoso -->
+          <span class="category-badge lujoso" id="catLujoso">
+            Viaje Lujoso
+          </span>
+        </div>
+
+        <button type="button" class="btn-reset" id="btnReset">
+          Calcular otro viaje
+        </button>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <p>TripBudget <span>&copy;</span> 2026 - Viaja con estilo</p>
+    </footer>
+  </div>
+
+  <!-- Tu JavaScript va aqui -->
+  <script src="script.js"></script>
+  <script>
+    // Aqui puedes agregar tu codigo JavaScript
+  </script>
+</body>
+</html>
